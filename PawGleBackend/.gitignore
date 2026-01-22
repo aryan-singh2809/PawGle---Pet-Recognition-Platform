@@ -1,0 +1,9 @@
+# ML model file / folder
+models/cat_dog_model.keras
+models/cat_dog_model.keras/
+
+# Python virtual environment
+pawgle_env/
+
+# Uploaded media / generated content
+media/
