@@ -20,11 +20,15 @@ ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 
 # CORS Settings
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "https://pawgle.vercel.app",
     "https://paw-gle-frontend.vercel.app",
+    "https://pawgle-pet-recognition-platform.vercel.app/",
 ]
+# Allow all origins in production for now (you can restrict later)
+CORS_ALLOW_ALL_ORIGINS = DEBUG == False or True
 
 # Media configuration
 MEDIA_URL = '/media/'
