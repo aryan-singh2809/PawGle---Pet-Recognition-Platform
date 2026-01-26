@@ -9,7 +9,7 @@ import base64
 
 # Hugging Face API Configuration
 HUGGINGFACE_API_TOKEN = os.environ.get('HUGGINGFACE_API_TOKEN', '')
-HUGGINGFACE_MODEL_URL = os.environ.get('HUGGINGFACE_MODEL_URL', 'https://api-inference.huggingface.co/models/YOUR_USERNAME/pawgle-pet-model')
+HUGGINGFACE_MODEL_URL = os.environ.get('HUGGINGFACE_MODEL_URL', 'https://api-inference.huggingface.co/models/ryann13/pawgle-pet-model')
 
 # Headers for Hugging Face API
 def get_headers():
