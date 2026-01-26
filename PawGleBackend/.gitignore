@@ -1,9 +1,32 @@
-# ML model file / folder
-models/cat_dog_model.keras
-models/cat_dog_model.keras/
-
-# Python virtual environment
+# Environment
+.env
+.env.local
 pawgle_env/
+venv/
+__pycache__/
+*.pyc
 
-# Uploaded media / generated content
+# Database
+db.sqlite3
+*.sqlite3
+
+# Media files (use Cloudinary in production)
 media/
+
+# Static files
+staticfiles/
+
+# ML Models (use Hugging Face in production)
+models/*.keras
+models/*.h5
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

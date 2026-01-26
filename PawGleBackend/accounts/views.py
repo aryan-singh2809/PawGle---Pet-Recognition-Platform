@@ -1118,3 +1118,34 @@ class EditedPetImageViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
         return super().create(request, *args, **kwargs)
+
+from django.views.decorators.http import require_GET
+
+@csrf_exempt
+@require_GET
+def check_emails_endpoint(request):
+    """
+    Endpoint to trigger email checking.
+    Protected by a secret token to prevent unauthorized access.
+    """
+    # Verify the secret token
+    provided_token = request.headers.get('X-Cron-Secret') or request.GET.get('token')
+    expected_token = os.environ.get('CRON_SECRET_TOKEN', 'your-secret-token-here')
+    
+    if provided_token != expected_token:
+        return JsonResponse({
+            'success': False,
+            'message': 'Unauthorized'
+        }, status=401)
+    
+    try:
+        check_emails()
+        return JsonResponse({
+            'success': True,
+            'message': 'Email check completed'
+        })
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=500)

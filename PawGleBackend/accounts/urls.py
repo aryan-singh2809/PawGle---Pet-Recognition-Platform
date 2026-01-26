@@ -4,7 +4,8 @@ from .views import (
     ReportPetLocationView, MarkPetStatusView, UserPetLocationsView,
     # Include your existing views here
     RegisterView, LoginView, ProfileView, AddPetView, PublicPetDashboardView, EditedPetImageViewSet,
-    DeletePetView, SearchPetView, EditPetView, GetPetCountView, GetUserCountView, contact_pet_owner,toggle_share_contact_info,share_contact
+    DeletePetView, SearchPetView, EditPetView, GetPetCountView, GetUserCountView, contact_pet_owner,toggle_share_contact_info,share_contact,
+    check_emails_endpoint  # Add this import
 )
 
 edited_pet_image_list = EditedPetImageViewSet.as_view({
@@ -44,4 +45,7 @@ urlpatterns = [
     path('share-contact/<uuid:conversation_id>/<str:user_type>/<str:decision>/', share_contact, name='share_contact'),   
     path('edited-pet-images/', edited_pet_image_list, name='edited_pet_image_list'),
     path('edited-pet-images/<int:pk>/', edited_pet_image_detail, name='edited_pet_image_detail'),
+    
+    # Cron job endpoint for checking emails
+    path('cron/check-emails/', check_emails_endpoint, name='check_emails'),
 ]
