@@ -1123,6 +1123,18 @@ from django.views.decorators.http import require_GET
 
 @csrf_exempt
 @require_GET
+def health_check(request):
+    """
+    Simple health check endpoint for monitoring and preloader.
+    Returns 200 OK if the server is running.
+    """
+    return JsonResponse({
+        'status': 'healthy',
+        'message': 'PawGle API is running'
+    })
+
+@csrf_exempt
+@require_GET
 def check_emails_endpoint(request):
     """
     Endpoint to trigger email checking.

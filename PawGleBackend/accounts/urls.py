@@ -5,7 +5,7 @@ from .views import (
     # Include your existing views here
     RegisterView, LoginView, ProfileView, AddPetView, PublicPetDashboardView, EditedPetImageViewSet,
     DeletePetView, SearchPetView, EditPetView, GetPetCountView, GetUserCountView, contact_pet_owner,toggle_share_contact_info,share_contact,
-    check_emails_endpoint  # Add this import
+    check_emails_endpoint, health_check  # Add health_check import
 )
 
 edited_pet_image_list = EditedPetImageViewSet.as_view({
@@ -21,6 +21,9 @@ edited_pet_image_detail = EditedPetImageViewSet.as_view({
 })
 
 urlpatterns = [
+    # Health check endpoint (no auth required)
+    path('health/', health_check, name='health_check'),
+    
     # Your existing URLs
     path('signup/', RegisterView.as_view(), name='signup'),
     path('login/', LoginView.as_view(), name='login'),
