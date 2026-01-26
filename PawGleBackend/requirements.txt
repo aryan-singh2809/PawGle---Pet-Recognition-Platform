@@ -1,8 +1,8 @@
 # Django Core
-Django==5.1.5
-djangorestframework==3.15.2
-djangorestframework-simplejwt==5.4.0
-django-cors-headers==4.6.0
+Django==5.0.4
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
 
 # Database
 dj-database-url==2.1.0
@@ -14,17 +14,17 @@ cloudinary==1.38.0
 django-cloudinary-storage==0.3.0
 
 # ML & Image Processing
-numpy>=1.24.0,<2.0
-opencv-python-headless>=4.8.0,<4.10.0
-Pillow>=10.0.0,<11.0.0
-requests==2.32.3
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+requests==2.31.0
 
 # Hugging Face Integration
-huggingface-hub>=0.20.0,<1.0.0
+huggingface-hub==0.21.4
 
 # Production Server
 gunicorn==21.2.0
 
 # Other
-PyJWT==2.10.1
+PyJWT==2.8.0
 python-dotenv==1.0.0
