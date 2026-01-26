@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import NavbarVisibility from "@/components/NavbarVisibility";
+import BackendPreloader from "@/components/BackendPreloader";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -28,9 +29,11 @@ export default async function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ProtectedRoute />
-        <NavbarVisibility/>
-        <main>{children}</main>
+        <BackendPreloader>
+          <ProtectedRoute />
+          <NavbarVisibility/>
+          <main>{children}</main>
+        </BackendPreloader>
       </body>
     </html>
   );
